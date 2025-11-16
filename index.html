@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Entra App</title>
+    <style>
+        body { font-family: Arial; padding: 40px; text-align: center; }
+        button { padding: 15px 30px; font-size: 18px; background: #0078d4; color: white; border: none; cursor: pointer; margin: 10px; }
+        button:hover { background: #106ebe; }
+        .container { max-width: 600px; margin: 0 auto; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome to My Entra ID App</h1>
+        <p>This app demonstrates Microsoft Entra ID authentication</p>
+        
+        <div id="signedOut">
+            <button onclick="login()">Sign In with Microsoft</button>
+        </div>
+        
+        <div id="signedIn" style="display:none;">
+            <h2>Welcome, <span id="userName"></span>!</h2>
+            <p>Email: <span id="userEmail"></span></p>
+            <button onclick="logout()">Sign Out</button>
+        </div>
+    </div>
+
+    <script>
+        function login() {
+            window.location.href = 'https://sehedtenant.onmicrosoft.com/SignUpSignIn/oauth2/v2.0/authorize?' +
+                'client_id=3f7e0a5b5-a0d8-4516-a9a3-6e4299a96c4a&' +
+                'response_type=code&' +
+                'redirect_uri=https://sehed-webapp.azurewebsites.net&' +
+                'scope=openid profile email&' +
+                'response_mode=query';
+        }
+
+        function logout() {
+            window.location.href = 'https://sehedtenant.onmicrosoft.com/SignUpSignIn/oauth2/v2.0/logout?' +
+                'post_logout_redirect_uri=https://sehed-webapp.azurewebsites.net';
+        }
+    </script>
+</body>
+</html>
